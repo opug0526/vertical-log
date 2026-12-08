@@ -60,6 +60,7 @@ h2.sp { float: right; font-family: 'Zen Kaku Gothic New', sans-serif; font-size:
 
 <div id="officer"><b>管理官より</b><span id="officerText">おはようございます、現像員No.9042。本日も区画の記録をよろしくお願いいたします。</span></div>
 
+<div id="storyBar" style="background:#241f18;border:1px solid #4a3f2c;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.7"><b id="chapterTitle"></b><br><span id="chapterQ" style="color:#cbbf9f"></span><br><span style="color:#8a7c62">目標：評価（Lv）を上げて最終区画のフィルムに触れ、「卒業」した子の行方を知る</span></div>
 <div id="stats">
 <div class="stat">💰 <b id="coins">0</b> CR</div>
 <div class="stat">現像員 Lv.<b id="level">1</b></div>
@@ -102,19 +103,25 @@ const STORY = [
 { img: 3, c: '朝の体操。みんな笑っている。'},
 { img: 4, c: '壁に貼られた区画の地図。外の世界は、描かれていない。'},
 { img: 5, c: '給食の時間。今日の献立は「お祝いメニュー」だった。'},
-{ img: 6, c: '集合写真。真ん中の子は、先週「卒業」した。'},
-{ img: 7, c: '「出荷おめでとう」の横断幕。……出荷？'},
-{ img: 8, c: 'また集合写真。先週より、1人少ない。'},
+{ img: 6, c: '集合写真。真ん中の子は、先週「卒業」した。卒業式は、なかった。'},
+{ img: 7, c: '「出荷おめでとう」の横断幕。……出荷？ 人に使う言葉じゃない。'},
+{ img: 8, c: 'また集合写真。先週より、1人少ない。卒業した子の席だけ、空いている。'},
 { img: 9, c: '窓の外。霧の向こうに、動く影があった。'},
 { img: 10, c: '立入禁止の扉。夜になると、ここから音がする。'},
 { img: 11, c: '誰かのロッカー。中には制服と、小さな靴だけ。'},
-{ img: 12, c: '移送記録の写真。日付の部分が、黒く塗られている。'},
-{ img: 13, c: '落とされたぬいぐるみ。持ち主は、もういない。'},
+{ img: 12, c: '移送記録の写真。日付が黒く塗られている。卒業の日付と、同じ頃だ。'},
+{ img: 13, c: '落とされたぬいぐるみ。持ち主は、もういない。卒業した子のものだ。'},
 { img: 14, c: '霧の中の影が、こちらを向いている。'},
 { img: 15, c: 'ガラスに残った、小さな手の跡。内側から、ついた跡。'},
-{ img: 16, c: '前の現像員のメモ。「現像するな。真実が写る」'},
+{ img: 16, c: '前の現像員のメモ。「現像するな。真実が写る」。……前の現像員は、どこへ？'},
 { img: 17, c: '暗室の写真。……後ろに、誰か立っている。振り返ってはいけない気がした。'},
 ];
+const CHAPTERS = [
+{ until: 5, title: '第1章「いつもの朝」', q: '問い：なぜ地図に、外の世界が描かれていないのか。'},
+{ until: 12, title: '第2章「1人少ない」', q: '問い：「卒業」と「出荷」は、同じ意味なのか。'},
+{ until: 17, title: '第3章「現像するな」', q: '問い：前の現像員は、どこへ行ったのか。'},
+];
+const chapterOf = idx => CHAPTERS.find(ch => idx < ch.until) || CHAPTERS[2];
 const GATE = [1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,5,5];
 const WORK = [
 { img: 22, c: '食堂の点検記録。異常なし。'},
@@ -266,6 +273,9 @@ const en = expNext(state.level);
 document.getElementById('expFill').style.width = Math.min(100, state.exp / en * 100) + '%';
 document.getElementById('expLabel').textContent = `EXP ${state.exp} / ${en} ― 次のLvまで あと${en - state.exp}`;
 document.getElementById('spVal').textContent = state.sp;
+const ch = chapterOf(Math.min(state.photoIdx, STORY.length - 1));
+document.getElementById('chapterTitle').textContent = state.photoIdx >= STORY.length ? '終章「未分類フィルム」' : ch.title + '（記録写真 ' + (state.photoIdx + 1) + ' / ' + STORY.length + '）';
+document.getElementById('chapterQ').textContent = state.photoIdx >= STORY.length ? '問い：この暗室から、出られるのか。' : ch.q;
 document.getElementById('truthPct').textContent = Math.round(state.photoIdx / STORY.length * 100);
 
 const holding = !!displayPhoto;
@@ -349,7 +359,7 @@ im.alt = '記録写真 No.' + (i + 1);
 im.onclick = () => {
 document.getElementById('albumImg').src = IMAGES[ph.img];
 document.getElementById('albumCap').textContent = ph.c;
-document.getElementById('albumNo').textContent = '記録写真 No.' + (i + 1) + ' ― 第9区画';
+document.getElementById('albumNo').textContent = chapterOf(i).title + ' ― 記録写真 No.' + (i + 1);
 document.getElementById('albumModal').style.display = 'flex';
 };
 cell.appendChild(im);
