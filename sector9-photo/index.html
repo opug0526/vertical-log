@@ -412,6 +412,7 @@ save(); render();
 };
 document.getElementById('endClose').onclick = () => { document.getElementById('endingModal').style.display = 'none'; };
 load(); render();
+if (state.photoIdx >= STORY.length && !state.endingSeen) { state.endingSeen = true; save(); document.getElementById('endingModal').style.display = 'flex'; }
 </script>
 </body>
 </html>
