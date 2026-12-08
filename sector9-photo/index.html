@@ -93,6 +93,7 @@ html,body,button { touch-action: manipulation; }
 
 <div id="albumModal"><div class="card"><img id="albumImg"><div id="albumCap"></div><div id="albumNo"></div></div></div>
 
+<div id="openingModal" style="display:none;position:fixed;inset:0;background:rgba(5,4,2,.94);z-index:60;align-items:center;justify-content:center;padding:22px"><div style="background:#f5efe4;padding:22px;max-width:340px;box-shadow:8px 8px 0 #000;color:#4a4234;line-height:2;font-size:15px"><h2 style="margin-top:0">第9区画フォトセンター</h2><p>今日から新しい「おしごと」だ。<br>僕は選ばれたらしい。<br>毎日渡されるフィルムを現像していくおしごと。<br>がんばるぞ。</p><button id="openingStart" style="display:block;width:100%;margin:8px 0;padding:12px">おしごとをはじめる</button></div></div>
 <div id="endingModal" style="display:none;position:fixed;inset:0;background:rgba(5,4,2,.94);z-index:60;align-items:center;justify-content:center;padding:22px"><div style="background:#f5efe4;padding:22px;max-width:340px;box-shadow:8px 8px 0 #000;color:#4a4234;line-height:1.9;font-size:14px"><h2 style="margin-top:0">最終区画のフィルム</h2><p id="endingText">最後の写真の後ろに、移送先の記録が写っていた。<br>「卒業」は外の世界への出荷だった。子は生きている。壁の向こうで。<br><br>管理官が、暗室の扉を叩いている。<br>このフィルム、どうする？</p><div id="endingBtns"><button id="endSubmit" style="display:block;width:100%;margin:8px 0;padding:12px">管理官に提出する</button><button id="endHide" style="display:block;width:100%;margin:8px 0;padding:12px">フィルムを隠す</button></div><button id="endClose" style="display:none;width:100%;margin:8px 0;padding:12px">業務に戻る（クリア後）</button></div></div>
 <button id="resetBtn">はじめからやり直す</button>
 
@@ -177,7 +178,7 @@ const SAVE_KEY = 'sector9-photo-v2';
 let state = {
 coins: 0, developed: 0, exp: 0, level: 1, sp: 0, progress: 0,
 photoIdx: 0, workCount: 0, lateIdx: 0, officerSeen: 0,
-endingSeen: false,
+endingSeen: false, openingSeen: false,
 officerText: 'おはようございます、現像員No.9042。本日も区画の記録をよろしくお願いいたします。',
 upgrades: { steady: 0, tank: 0, agent: 0, machine: 0, conveyor: 0},
 skills: { te: 0, me: 0, koryo: 0, jido: 0, setsu: 0},
@@ -411,7 +412,9 @@ state.officerText = '……業務を、続けてください。';
 save(); render();
 };
 document.getElementById('endClose').onclick = () => { document.getElementById('endingModal').style.display = 'none'; };
+document.getElementById('openingStart').onclick = () => { document.getElementById('openingModal').style.display = 'none'; state.openingSeen = true; save(); };
 load(); render();
+if (!state.openingSeen && state.developed === 0) document.getElementById('openingModal').style.display = 'flex';
 if (state.photoIdx >= STORY.length && !state.endingSeen) { state.endingSeen = true; save(); document.getElementById('endingModal').style.display = 'flex'; }
 </script>
 </body>
