@@ -279,7 +279,7 @@ document.getElementById('expLabel').textContent = `EXP ${state.exp} / ${en} ― 
 document.getElementById('spVal').textContent = state.sp;
 const ch = chapterOf(Math.min(state.photoIdx, STORY.length - 1));
 document.getElementById('chapterTitle').textContent = state.photoIdx >= STORY.length ? '終章「未分類フィルム」' : ch.title + '（記録写真 ' + (state.photoIdx + 1) + ' / ' + STORY.length + '）';
-document.getElementById('chapterQ').textContent = state.photoIdx >= STORY.length ? '問い：この暗室から、出られるのか。' : state.photoIdx === 0 ? 'まずは、渡されたフィルムを現像してみよう。' : ch.q;
+document.getElementById('chapterQ').textContent = state.photoIdx >= STORY.length ? '問い：この暗室から、出られるのか。' : state.photoIdx === 0 ? 'まずは、渡されたフィルムを現像してみよう。（写真をタップすると現像が進みます）' : ch.q;
 document.getElementById('goalText').textContent = state.photoIdx >= 6 ? '目標：評価（Lv）を上げて最終区画のフィルムに触れ、「卒業」した子の行方を知る' : '目標：評価（Lv）を上げて、記録写真を現像していく';
 document.getElementById('truthPct').textContent = Math.round(state.photoIdx / STORY.length * 100);
 
