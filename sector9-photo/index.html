@@ -61,7 +61,7 @@ html,body,button { touch-action: manipulation; }
 
 <div id="officer"><b>管理官より</b><span id="officerText">おはようございます、現像員No.9042。本日も区画の記録をよろしくお願いいたします。</span></div>
 
-<div id="storyBar" style="background:#241f18;border:1px solid #4a3f2c;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.7"><b id="chapterTitle"></b><br><span id="chapterQ" style="color:#cbbf9f"></span><br><span style="color:#8a7c62">目標：評価（Lv）を上げて最終区画のフィルムに触れ、「卒業」した子の行方を知る</span></div>
+<div id="storyBar" style="background:#241f18;border:1px solid #4a3f2c;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.7"><b id="chapterTitle"></b><br><span id="chapterQ" style="color:#cbbf9f"></span><br><span id="goalText" style="color:#8a7c62"></span></div>
 <div id="stats">
 <div class="stat">💰 <b id="coins">0</b> CR</div>
 <div class="stat">現像員 Lv.<b id="level">1</b></div>
@@ -279,7 +279,8 @@ document.getElementById('expLabel').textContent = `EXP ${state.exp} / ${en} ― 
 document.getElementById('spVal').textContent = state.sp;
 const ch = chapterOf(Math.min(state.photoIdx, STORY.length - 1));
 document.getElementById('chapterTitle').textContent = state.photoIdx >= STORY.length ? '終章「未分類フィルム」' : ch.title + '（記録写真 ' + (state.photoIdx + 1) + ' / ' + STORY.length + '）';
-document.getElementById('chapterQ').textContent = state.photoIdx >= STORY.length ? '問い：この暗室から、出られるのか。' : ch.q;
+document.getElementById('chapterQ').textContent = state.photoIdx >= STORY.length ? '問い：この暗室から、出られるのか。' : state.photoIdx === 0 ? 'まずは、渡されたフィルムを現像してみよう。' : ch.q;
+document.getElementById('goalText').textContent = state.photoIdx >= 6 ? '目標：評価（Lv）を上げて最終区画のフィルムに触れ、「卒業」した子の行方を知る' : '目標：評価（Lv）を上げて、記録写真を現像していく';
 document.getElementById('truthPct').textContent = Math.round(state.photoIdx / STORY.length * 100);
 
 const holding = !!displayPhoto;
