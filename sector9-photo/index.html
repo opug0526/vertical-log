@@ -93,6 +93,7 @@ html,body,button { touch-action: manipulation; }
 
 <div id="albumModal"><div class="card"><img id="albumImg"><div id="albumCap"></div><div id="albumNo"></div></div></div>
 
+<div id="endingModal" style="display:none;position:fixed;inset:0;background:rgba(5,4,2,.94);z-index:60;align-items:center;justify-content:center;padding:22px"><div style="background:#f5efe4;padding:22px;max-width:340px;box-shadow:8px 8px 0 #000;color:#4a4234;line-height:1.9;font-size:14px"><h2 style="margin-top:0">最終区画のフィルム</h2><p id="endingText">最後の写真の後ろに、移送先の記録が写っていた。<br>「卒業」は外の世界への出荷だった。子は生きている。壁の向こうで。<br><br>管理官が、暗室の扉を叩いている。<br>このフィルム、どうする？</p><div id="endingBtns"><button id="endSubmit" style="display:block;width:100%;margin:8px 0;padding:12px">管理官に提出する</button><button id="endHide" style="display:block;width:100%;margin:8px 0;padding:12px">フィルムを隠す</button></div><button id="endClose" style="display:none;width:100%;margin:8px 0;padding:12px">業務に戻る（クリア後）</button></div></div>
 <button id="resetBtn">はじめからやり直す</button>
 
 <script>
@@ -176,6 +177,7 @@ const SAVE_KEY = 'sector9-photo-v2';
 let state = {
 coins: 0, developed: 0, exp: 0, level: 1, sp: 0, progress: 0,
 photoIdx: 0, workCount: 0, lateIdx: 0, officerSeen: 0,
+endingSeen: false,
 officerText: 'おはようございます、現像員No.9042。本日も区画の記録をよろしくお願いいたします。',
 upgrades: { steady: 0, tank: 0, agent: 0, machine: 0, conveyor: 0},
 skills: { te: 0, me: 0, koryo: 0, jido: 0, setsu: 0},
@@ -230,7 +232,7 @@ state.developed++;
 const expGain = Math.round((done.story? 25: done.late? 15: 8) * (1 + state.skills.me * 0.25));
 state.exp += expGain;
 log(`現像完了 +${gain}CR / +${expGain}EXP ― ${done.c}`);
-if (done.story) state.photoIdx++;
+if (done.story) { state.photoIdx++; if (state.photoIdx >= STORY.length && !state.endingSeen) { state.endingSeen = true; setTimeout(() => { document.getElementById('endingModal').style.display = 'flex'; }, 600); } }
 else if (done.late) state.lateIdx++;
 else state.workCount++;
 displayPhoto = done;
@@ -394,6 +396,21 @@ localStorage.removeItem(SAVE_KEY);
 location.reload();
 });
 
+document.getElementById('endSubmit').onclick = () => {
+document.getElementById('endingText').innerHTML = '管理官は微笑んで、フィルムを受け取った。<br>「よくできました、現像員No.9042」<br><br>翌朝、暗室の机に新しい名札があった。<br>『管理官補佐 No.9042』<br><br>― END「昇進」―<br>真相 100%。クリアおめでとう。';
+document.getElementById('endingBtns').style.display = 'none';
+document.getElementById('endClose').style.display = 'block';
+state.officerText = '昇進おめでとうございます。これからも、区画のために。';
+save(); render();
+};
+document.getElementById('endHide').onclick = () => {
+document.getElementById('endingText').innerHTML = 'フィルムを現像バットの下に隠した。<br>扉の向こうで、管理官が静かに言った。<br>「……分かりました」<br><br>その夜、霧の中の影が、壁の扉を指さしていた。<br>いつか、ここを出る。その日まで、現像を続ける。<br><br>― END「反抗の芽」―<br>真相 100%。クリアおめでとう。';
+document.getElementById('endingBtns').style.display = 'none';
+document.getElementById('endClose').style.display = 'block';
+state.officerText = '……業務を、続けてください。';
+save(); render();
+};
+document.getElementById('endClose').onclick = () => { document.getElementById('endingModal').style.display = 'none'; };
 load(); render();
 </script>
 </body>
