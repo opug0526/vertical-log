@@ -414,7 +414,7 @@ save(); render();
 document.getElementById('endClose').onclick = () => { document.getElementById('endingModal').style.display = 'none'; };
 document.getElementById('openingStart').onclick = () => { document.getElementById('openingModal').style.display = 'none'; state.openingSeen = true; save(); };
 load(); render();
-if (!state.openingSeen && state.developed === 0) document.getElementById('openingModal').style.display = 'flex';
+if (!state.openingSeen) document.getElementById('openingModal').style.display = 'flex';
 if (state.photoIdx >= STORY.length && !state.endingSeen) { state.endingSeen = true; save(); document.getElementById('endingModal').style.display = 'flex'; }
 </script>
 </body>
