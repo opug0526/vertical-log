@@ -52,6 +52,7 @@ h2.sp { float: right; font-family: 'Zen Kaku Gothic New', sans-serif; font-size:
 #albumCap { color: #4a4234; font-size: 13px; line-height: 1.8; margin-top: 10px; font-family: 'Shippori Mincho', serif;}
 #albumNo { color: #8a7c62; font-size: 11px; letter-spacing:.15em; margin-top: 6px;}
 #resetBtn { display: block; margin: 26px auto 0; background: none; border: 1px solid #453a29; color: #77694f; font-family: inherit; font-size: 11.5px; padding: 7px 14px; cursor: pointer;}
+html,body,button { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -375,6 +376,14 @@ album.appendChild(cell);
 const frameEl = document.getElementById('photoFrame');
 frameEl.addEventListener('pointerdown', e => { e.preventDefault(); handleTap();});
 frameEl.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+const now = Date.now();
+if (now - lastTouchEnd <= 350) e.preventDefault();
+lastTouchEnd = now;
+}, { passive: false });
 document.getElementById('albumModal').addEventListener('click', () => {
 document.getElementById('albumModal').style.display = 'none';
 });
